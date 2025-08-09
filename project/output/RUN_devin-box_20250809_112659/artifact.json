@@ -1,0 +1,39 @@
+{
+  "run_id": "RUN_devin-box_20250809_112659",
+  "timestamp": "2025-08-09T11:27:02.591058Z",
+  "thresholds": {
+    "time_window_min": 5,
+    "spatial_window_km": 5,
+    "min_ship_eo_m": 20,
+    "min_ship_sar_m": 15,
+    "risk_cutoffs": {
+      "low_max": 29,
+      "suspicious_max": 69
+    }
+  },
+  "versions": {
+    "pipeline": "1.0.0",
+    "python": "3.10"
+  },
+  "files": {
+    "detections.geojson": {
+      "size_bytes": 398,
+      "sha256": "a70ba6b785e0cc35f98dea0516e89e2af8b413f5c39d9999fd2cd8329c2e39ec"
+    },
+    "correlation.csv": {
+      "size_bytes": 60,
+      "sha256": "842dbd51f8380930a106700c2ab71b26baa4d3642971ccc6a86951027ec10676"
+    },
+    "interpolation.csv": {
+      "size_bytes": 92,
+      "sha256": "6439d97810f0f6ba0ea5839a9f4a09562526dbf9ebd04f4c949d501d3b8776ba"
+    }
+  },
+  "counts": {
+    "total_detections": 0,
+    "eo_detections": 0,
+    "sar_detections": 0,
+    "matched_vessels": 0,
+    "dark_vessels": 0
+  }
+}

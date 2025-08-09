@@ -1,0 +1,19 @@
+{
+  "type": "FeatureCollection",
+  "info": {
+    "description": "Maritime vessel detections from EO and SAR imagery",
+    "version": "1.0",
+    "year": 2025,
+    "contributor": "Astiron MDA Pipeline",
+    "date_created": "2025-08-09T11:27:02.590468Z"
+  },
+  "images": [],
+  "categories": [
+    {
+      "id": 1,
+      "name": "vessel",
+      "supercategory": "maritime"
+    }
+  ],
+  "features": []
+}

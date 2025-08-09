@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  preprocess:
+    build: ./preprocess
+    container_name: astiron_preprocess
+    network_mode: "none"
+    volumes:
+      - ./input:/app/input:ro
+      - ./stage:/app/stage
+      - ./configs:/app/configs:ro
+      - ./common:/app/common:ro
+    environment:
+      - RUN_ID=${RUN_ID}
+    depends_on: []
+
+  detect_eo:
+    build: ./detect_eo
+    container_name: astiron_detect_eo
+    network_mode: "none"
+    volumes:
+      - ./stage:/app/stage
+      - ./configs:/app/configs:ro
+      - ./common:/app/common:ro
+    environment:
+      - RUN_ID=${RUN_ID}
+      - USE_ONNX=${USE_ONNX}
+    depends_on:
+      - preprocess
+
+  detect_sar:
+    build: ./detect_sar
+    container_name: astiron_detect_sar
+    network_mode: "none"
+    volumes:
+      - ./stage:/app/stage
+      - ./configs:/app/configs:ro
+      - ./common:/app/common:ro
+    environment:
+      - RUN_ID=${RUN_ID}
+      - USE_ONNX=${USE_ONNX}
+    depends_on:
+      - preprocess
+
+  postprocess:
+    build: ./postprocess
+    container_name: astiron_postprocess
+    network_mode: "none"
+    volumes:
+      - ./input:/app/input:ro
+      - ./stage:/app/stage:ro
+      - ./output:/app/output
+      - ./configs:/app/configs:ro
+      - ./common:/app/common:ro
+    environment:
+      - RUN_ID=${RUN_ID}
+      - AIS_TIME_WINDOW_MIN=${AIS_TIME_WINDOW_MIN}
+      - AIS_SPATIAL_WINDOW_KM=${AIS_SPATIAL_WINDOW_KM}
+      - RISK_LOW_MAX=${RISK_LOW_MAX}
+      - RISK_SUS_MAX=${RISK_SUS_MAX}
+    depends_on:
+      - detect_eo
+      - detect_sar

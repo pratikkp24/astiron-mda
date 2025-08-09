@@ -1,0 +1,109 @@
+Maritime Domain Awareness (MDA) - Problem Statement PS-09
+========================================================
+
+OVERVIEW
+--------
+This document outlines the requirements for Stage-1 of the Maritime Domain Awareness (MDA) 
+prototype system. The system must detect vessels in satellite imagery (EO and SAR), 
+correlate detections with AIS data, and provide risk assessment for potential dark vessels.
+
+REQUIREMENTS
+------------
+
+1. OFFLINE-FIRST OPERATION
+   - No internet requests at runtime
+   - All models, dependencies, and sample data must be locally available
+   - Dockerized deployment with network_mode: "none"
+
+2. INPUT DATA SOURCES
+   - Electro-Optical (EO): Sentinel-2 imagery in JP2/GeoTIFF format
+   - Synthetic Aperture Radar (SAR): Sentinel-1 imagery in GeoTIFF format
+   - Automatic Identification System (AIS): CSV format with vessel positions
+
+3. DETECTION PIPELINE
+   - Preprocessing: Image indexing, CRS validation, optional cloud/land masking
+   - EO Detection: ONNX-based or deterministic placeholder vessel detection
+   - SAR Detection: UNet-style ONNX or deterministic placeholder detection
+   - Postprocessing: AIS correlation, risk scoring, track interpolation
+
+4. OUTPUT FORMATS
+   - GeoJSON: All detections with metadata
+   - Shapefiles: Per-image shapefiles in EPSG:4326, zipped archive
+   - Correlation CSV: Matched vessels with AIS data
+   - Interpolation CSV: Vessel track interpolation points
+   - Manifest: Artifact metadata with checksums
+
+5. RISK ASSESSMENT
+   - Low Risk: Score ≤ 29
+   - Suspicious: Score 30-69
+   - Dark Vessel: Score ≥ 70
+   - Based on AIS correlation failure and detection confidence
+
+6. TECHNICAL CONSTRAINTS
+   - Ubuntu 24.04 LTS compatible
+   - Docker Compose orchestration
+   - Minimum vessel sizes: EO 20m, SAR 15m
+   - Time window: ±5 minutes for AIS correlation
+   - Spatial window: 5km radius for AIS correlation
+   - No overlapping bounding boxes per image
+
+7. EVALUATION CRITERIA
+   - Pipeline must run completely offline
+   - Generate ≥20 detections for demonstration
+   - At least one matched and one unmatched ("dark") vessel
+   - All required output files present and valid
+   - Shapefiles compatible with QGIS
+
+8. DELIVERABLES
+   - Complete dockerized pipeline
+   - Sample data and configuration
+   - Web-based visualization interface
+   - Documentation and setup instructions
+   - Offline packaging for deployment
+
+ARCHITECTURE
+------------
+The system consists of four main services:
+
+1. Preprocess Service
+   - Image indexing and metadata extraction
+   - CRS validation and coordinate transformation
+   - Optional cloud and land masking (stubs)
+   - Tiling preparation for large images
+
+2. EO Detection Service
+   - ONNX model inference or deterministic placeholders
+   - Bounding box extraction and coordinate conversion
+   - Confidence scoring and filtering
+
+3. SAR Detection Service
+   - UNet-style segmentation or deterministic placeholders
+   - Connected component analysis for vessel extraction
+   - Bounding box generation from segmentation masks
+
+4. Postprocess Service
+   - AIS data correlation using spatial-temporal windows
+   - Risk score calculation for unmatched detections
+   - Track interpolation using midpoint estimation
+   - Output generation in required formats
+
+CONFIGURATION
+-------------
+Key parameters are configurable via YAML:
+- time_window_min: 5 (AIS correlation time window)
+- spatial_window_km: 5 (AIS correlation spatial window)
+- min_ship_eo_m: 20 (minimum EO vessel size in meters)
+- min_ship_sar_m: 15 (minimum SAR vessel size in meters)
+- risk_cutoffs: {low_max: 29, suspicious_max: 69}
+
+DEPLOYMENT
+----------
+The system is designed for evaluation in offline environments:
+1. Build Docker images on internet-connected machine
+2. Export images using docker save
+3. Transfer to offline evaluation environment
+4. Load images using docker load
+5. Run pipeline with docker-compose up
+
+This ensures complete offline operation during evaluation while maintaining
+development flexibility for model updates and configuration changes.

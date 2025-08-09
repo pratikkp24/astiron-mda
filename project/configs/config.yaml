@@ -1,0 +1,11 @@
+time_window_min: 5
+spatial_window_km: 5
+min_ship_eo_m: 20
+min_ship_sar_m: 15
+risk_cutoffs:
+  low_max: 29
+  suspicious_max: 69
+paths:
+  input: /app/input
+  stage: /app/stage
+  output: /app/output
