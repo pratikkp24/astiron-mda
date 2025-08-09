@@ -1,5 +1,7 @@
 # Astiron MDA - Maritime Domain Awareness Prototype
 
+<!-- Verified by Devin AI - repository access and linting functionality confirmed -->
+
 A fully offline, dockerized solution for maritime vessel detection and risk assessment using satellite imagery and AIS data correlation.
 
 ## 🚀 Quick Start
